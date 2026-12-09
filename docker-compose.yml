@@ -1,0 +1,43 @@
+services:
+  wp-db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wppass
+      MARIADB_ROOT_PASSWORD: rootpass
+  wordpress:
+    image: wordpress
+    depends_on: [wp-db]
+    ports: ["8080:80"]
+    environment:
+      WORDPRESS_DB_HOST: wp-db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wppass
+  zbx-db:
+    image: mysql:8.0
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_bin --log-bin-trust-function-creators=1
+    environment:
+      MYSQL_DATABASE: zabbix
+      MYSQL_USER: zabbix
+      MYSQL_PASSWORD: zbxpass
+      MYSQL_ROOT_PASSWORD: rootpass
+  zabbix-server:
+    image: zabbix/zabbix-server-mysql:ubuntu-7.0-latest
+    depends_on: [zbx-db]
+    environment:
+      DB_SERVER_HOST: zbx-db
+      MYSQL_USER: zabbix
+      MYSQL_PASSWORD: zbxpass
+      MYSQL_ROOT_PASSWORD: rootpass
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-mysql:ubuntu-7.0-latest
+    depends_on: [zabbix-server]
+    ports: ["8081:8080"]
+    environment:
+      ZBX_SERVER_HOST: zabbix-server
+      DB_SERVER_HOST: zbx-db
+      MYSQL_USER: zabbix
+      MYSQL_PASSWORD: zbxpass
+      PHP_TZ: Europe/Paris
