@@ -12,21 +12,21 @@ Installation d’un VM minimaliste sur PROXMOX
 
 Etape 2 : Installation de git et mise en place du script “docker.sh” pour installer docker et docker-compose
 
-![image.png](image%201.png)
+![image.png](images/image%201.png)
 
 création du répertoire ou nous allons travaillé :
 
-![image.png](image%202.png)
+![image.png](images/image%202.png)
 
 Script docker : 
 
-![image.png](image%203.png)
+![image.png](images/image%203.png)
 
 Nous allons ensuite taper la commande chmod +x install_docker.sh pour donner au fichier le droit d'être lancé comme un programme.
 et la taper la commande “./install_docker.sh” lancer le script, qui installe Docker et Docker Compose.
 —> 
 
-![image.png](image%204.png)
+![image.png](imges/aimage%204.png)
 
 Docker et Docker Compose sont installés, dans leur dernière version
 L'installation a réussi. Les deux dernières lignes le prouvent :
@@ -80,13 +80,13 @@ lancement des Conteneurs :
 
 La commande docker compose up -d lance toutes nos applications d'un seul coup. Elle commence par lire le fichier docker-compose.yml, qui contient la liste de ce qu'on veut installer, puis elle télécharge sur internet les applications dont on a besoin (WordPress, Zabbix et leurs bases de données). Ensuite, elle crée un réseau privé pour que ces applications puissent se parler entre elles, démarre les 5 conteneurs et ouvre les ports 8080 et 8081 pour qu'on puisse y accéder depuis notre navigateur. Le -d veut dire « en arrière-plan » : les applications tournent toutes seules
 
-![image.png](image%205.png)
+![image.png](images/image%205.png)
 
 Les 5 conteneurs sont belle et bien démarré correctement 
 
 Nous pouvonsvérifier en utilisant la commande docker compose ps pour voir différent informations des centenaires 
 
-![image.png](image%206.png)
+![image.png](images/image%206.png)
 
 Un ptit point sur ce que l’ont a fait 
 
@@ -95,17 +95,17 @@ Pour WordPress et Zabbix, on a écrit un seul fichier, docker-compose.yml, qui l
 Vérification : 
 WORDPRESSE  : 
 
-![image.png](image%207.png)
+![image.png](images/image%207.png)
 
 ZABBIX : 
 
-![image.png](image%208.png)
+![image.png](images/image%208.png)
 
 Nous arrivons bien sur WORDPRESSE et sur ZABBIX avec la meme Ip mais avec les différent ports que nous avons configurer 
 
 Etape 4 : Création du repertoire sur Github.com
 
-![image.png](image%209.png)
+![image.png](images/image%209.png)
 
 création du token : 
 
@@ -115,22 +115,22 @@ création du token :
 4. Mettez un nom, cochez la case repo, puis Generate token.
 5. Copiez le jeton tout de suite : il ne s'affichera plus.
 
-![image.png](image%2010.png)
+![image.png](images/image%2010.png)
 
 Nous allons donc ensuite push notre production sur github en rentrent bien les informations qui nous concerne ici nous allons donc le push sur le repertoire que nous avons créer 
 
-![image.png](image%2011.png)
+![image.png](images/image%2011.png)
 
 Pour le push nous allons donc merttre notre identifiant ici “jean8-vanhee” ainsi que le mot de passe qui va etre le token que nous avons créer sur notre 
 
-![image.png](image%2012.png)
+![image.png](images/image%2012.png)
 
 Nos fichiers sont envoyés sur bien envoyé sur le GitHub “ecriture des objet 100%” le prouve  
 
 Vérification sur Github :
 Nous avons bien sur le repertoire TP-intermediare les fichiers docker-compose.yml et install_docker.sh
 
-![image.png](image%2013.png)
+![image.png](images/image%2013.png)
 
 install_docker.sh est le script qui installe Docker et Docker Compose sur une machine. Sans lui, la VM ne sait pas lancer de conteneurs. On le lance une seule fois, au début.
 
@@ -192,7 +192,7 @@ git commit -m "Ajout du README"
 git pus
 ```
 
-![image.png](image%2014.png)
+![image.png](images/image%2014.png)
 
 - git add README.md : on choisit le fichier à envoyer. Git ne prend pas les nouveaux fichiers tout seul, il faut lui dire lesquels préparer.
 - git commit -m "Ajout du README" : on enregistre ce fichier dans l'historique de Git, avec un message qui explique ce qu'on a fait. À ce stade, il est encore seulement sur la VM.
