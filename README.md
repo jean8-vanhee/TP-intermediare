@@ -8,7 +8,7 @@ Vous créez une VM Debian vide sur Proxmox. Sur cette VM, vous installez Docker 
 Etape 1 : 
 Installation d’un VM minimaliste sur PROXMOX
 
-![image.png](image.png)
+![image.png](images/image.png)
 
 Etape 2 : Installation de git et mise en place du script “docker.sh” pour installer docker et docker-compose
 
